@@ -1,0 +1,12 @@
+{
+  "name": "overloaded center crack (KI exceeds KIC)",
+  "crack": {
+    "type": "center",
+    "a": 0.03,
+    "width": 0.3
+  },
+  "loading": {
+    "sigma": 260.0
+  },
+  "kic": 50.0
+}

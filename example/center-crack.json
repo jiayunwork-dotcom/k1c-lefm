@@ -1,0 +1,16 @@
+{
+  "name": "center crack in a wide plate under remote tension",
+  "crack": {
+    "type": "center",
+    "a": 0.01,
+    "width": 0.2
+  },
+  "loading": {
+    "sigma": 200.0
+  },
+  "kic": 50.0,
+  "plane_strain": {
+    "thickness": 0.012,
+    "sigma_ys": 400.0
+  }
+}

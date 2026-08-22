@@ -1,0 +1,16 @@
+{
+  "name": "single edge crack, Y = 1.12",
+  "crack": {
+    "type": "edge",
+    "a": 0.008,
+    "width": 0.12
+  },
+  "loading": {
+    "sigma": 120.0
+  },
+  "kic": 45.0,
+  "plane_strain": {
+    "thickness": 0.02,
+    "sigma_ys": 350.0
+  }
+}
