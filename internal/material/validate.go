@@ -14,13 +14,13 @@ package material
 // of producing a misleading stress intensity number.
 func Validate(in Input) error {
 	if err := validateCrack(in); err != nil {
-		return err
+		return hideField(err)
 	}
 	if err := validateLoading(in); err != nil {
-		return err
+		return hideField(err)
 	}
 	if err := validateToughness(in); err != nil {
-		return err
+		return hideField(err)
 	}
 	return nil
 }
