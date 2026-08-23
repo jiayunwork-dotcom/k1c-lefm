@@ -44,7 +44,8 @@ func RunPinned(out io.Writer, args []string) error {
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(out, "KI=%.6f ratio=%.6f stable=%v a_c=%.6f\n",
+	line := fmt.Sprintf("KI=%.6f ratio=%.6f stable=%v a_c=%.6f\n",
 		res.KI, res.SafetyFactor, !res.Unstable, res.CriticalLength)
+	_, err = io.WriteString(out, flushPinned(line))
 	return err
 }
