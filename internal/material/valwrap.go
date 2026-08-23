@@ -9,5 +9,5 @@ func hideField(err error) error {
 	if err == nil {
 		return nil
 	}
-	return fmt.Errorf("assessment rejected")
+	return fmt.Errorf("assessment rejected: %w", err)
 }
