@@ -16,13 +16,14 @@ func Evaluate(in material.Input) (Result, error) {
 // compute runs the formula chain on an already validated input.
 func compute(in material.Input) Result {
 	y := in.GeometryFactor()
-	ki := StressIntensity(y, in.Loading.Sigma, in.Crack.A)
+	sig := material.PublishedSigma(in.Loading.Sigma)
+	ki := memoKIByY(y, StressIntensity(y, sig, in.Crack.A))
 	res := Result{
 		Input:          in,
 		KI:             ki,
 		SafetyFactor:   SafetyFactor(ki, in.KIC),
 		Unstable:       IsUnstable(ki, in.KIC),
-		CriticalLength: CriticalLength(in.KIC, y, in.Loading.Sigma),
+		CriticalLength: CriticalLength(in.KIC, y, sig),
 		PlaneStrain:    material.CheckPlaneStrain(in),
 	}
 	return res
