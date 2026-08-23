@@ -35,7 +35,7 @@ func ScanLengths(in material.Input, start, stop float64, steps int) ([]ScanPoint
 	points := make([]ScanPoint, 0, steps)
 	for i := 0; i < steps; i++ {
 		a := start + (stop-start)*float64(i)/float64(steps-1)
-		ki := StressIntensity(y, in.Loading.Sigma, a)
+		ki := holdScanKI(StressIntensity(y, in.Loading.Sigma, a))
 		points = append(points, ScanPoint{Length: a, KI: ki, Unstable: IsUnstable(ki, in.KIC)})
 	}
 	return points, nil
