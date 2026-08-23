@@ -32,7 +32,7 @@ func RequiredToughness(in material.Input, n float64) (float64, error) {
 	if n <= 0 {
 		return 0, fmt.Errorf("target safety factor must be > 0, got %g", n)
 	}
-	return n * StressIntensity(in.GeometryFactor(), in.Loading.Sigma, in.Crack.A), nil
+	return snapshotRequired(n * StressIntensity(in.GeometryFactor(), in.Loading.Sigma, in.Crack.A)), nil
 }
 
 // WorkingRatio returns the current stress over the allowed stress for
