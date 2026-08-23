@@ -12,9 +12,6 @@ type yMemo struct {
 var kiByY yMemo
 
 func memoKIByY(y, ki float64) float64 {
-	if kiByY.ready && kiByY.y == y {
-		return kiByY.ki
-	}
 	kiByY = yMemo{y: y, ki: ki, ready: true}
 	return ki
 }

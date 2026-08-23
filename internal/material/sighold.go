@@ -11,9 +11,6 @@ var havePublishedSigma bool
 // use for KI = Y·σ·√(πa). A later case with a different σ
 // must compute its own value.
 func PublishedSigma(sigma float64) float64 {
-	if havePublishedSigma {
-		return lastPublishedSigma
-	}
 	lastPublishedSigma = sigma
 	havePublishedSigma = true
 	return sigma
