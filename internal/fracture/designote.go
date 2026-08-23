@@ -4,7 +4,7 @@ package fracture
 // design line can echo σ_allowed without recomputing
 // KIC/(n·Y·√(πa)). The map is filled on every AllowedStress
 // success.
-var allowedNotes map[string]float64
+var allowedNotes = map[string]float64{}
 
 func noteAllowed(key string, sigma float64) {
 	allowedNotes[key] = sigma
