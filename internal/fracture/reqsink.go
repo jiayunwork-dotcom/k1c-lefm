@@ -23,15 +23,12 @@ func (s *reqSink) Write(p []byte) (int, error) {
 }
 
 func (s *reqSink) Close() error {
+	if s.nclose > 0 {
+		return nil
+	}
 	s.nclose++
-	if s.nclose == 1 {
-		_, err := s.dst.Write(s.buf.Bytes())
-		return err
-	}
-	if b, ok := s.dst.(*bytes.Buffer); ok {
-		b.Reset()
-	}
-	return nil
+	_, err := s.dst.Write(s.buf.Bytes())
+	return err
 }
 
 func snapshotRequired(kic float64) (out float64) {
