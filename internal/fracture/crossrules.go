@@ -57,7 +57,9 @@ func RunCrossChecks(in material.Input) (CheckReport, error) {
 	if err := material.Validate(in); err != nil {
 		return rep, err
 	}
-	base := compute(in)
+	startCrossSession()
+	defer endCrossSession()
+	base := sessionCompute(in)
 
 	rep.Add(crackQuadrupleCheck(in, base))
 	rep.Add(criticalInvariantCheck(in, base))
@@ -69,7 +71,7 @@ func RunCrossChecks(in material.Input) (CheckReport, error) {
 }
 
 func crackQuadrupleCheck(in material.Input, base Result) CheckItem {
-	quad := compute(WithCrackLength(in, in.Crack.A*4))
+	quad := sessionCompute(WithCrackLength(in, in.Crack.A*4))
 	got := quad.KI
 	want := 2 * base.KI
 	return CheckItem{
@@ -82,7 +84,7 @@ func crackQuadrupleCheck(in material.Input, base Result) CheckItem {
 }
 
 func criticalInvariantCheck(in material.Input, base Result) CheckItem {
-	quad := compute(WithCrackLength(in, in.Crack.A*4))
+	quad := sessionCompute(WithCrackLength(in, in.Crack.A*4))
 	got := quad.CriticalLength
 	want := base.CriticalLength
 	return CheckItem{
@@ -95,7 +97,7 @@ func criticalInvariantCheck(in material.Input, base Result) CheckItem {
 }
 
 func stressDoubleCheck(in material.Input, base Result) CheckItem {
-	dbl := compute(WithStress(in, in.Loading.Sigma*2))
+	dbl := sessionCompute(WithStress(in, in.Loading.Sigma*2))
 	kiOK := ApproxEqual(dbl.KI, 2*base.KI)
 	acOK := ApproxEqual(dbl.CriticalLength, base.CriticalLength/4)
 	return CheckItem{
@@ -111,7 +113,7 @@ func stressDoubleCheck(in material.Input, base Result) CheckItem {
 
 func geometryFactorCheck(in material.Input, base Result) CheckItem {
 	if base.Input.GeometryFactor() == material.CenterCrackDefaultY() {
-		edge := compute(WithCrackType(in, material.EdgeCrack))
+		edge := sessionCompute(WithCrackType(in, material.EdgeCrack))
 		got := edge.KI
 		want := 1.12 * base.KI
 		return CheckItem{
@@ -122,7 +124,7 @@ func geometryFactorCheck(in material.Input, base Result) CheckItem {
 			Want:   fmt.Sprintf("1.12*KI(Y=1) = %g", want),
 		}
 	}
-	scaled := compute(WithGeometryFactor(in, base.Input.GeometryFactor()*1.12))
+	scaled := sessionCompute(WithGeometryFactor(in, base.Input.GeometryFactor()*1.12))
 	got := scaled.KI
 	want := 1.12 * base.KI
 	return CheckItem{
@@ -147,7 +149,7 @@ func zeroStressCheck(in material.Input) CheckItem {
 
 func criticalLengthThresholdCheck(in material.Input) CheckItem {
 	ac := CriticalLengthOf(in)
-	atCritical := compute(WithCrackLength(in, ac))
+	atCritical := sessionCompute(WithCrackLength(in, ac))
 	kiAtCritical := atCritical.KI
 	ok := ApproxEqual(kiAtCritical, in.KIC) && atCritical.Unstable
 	return CheckItem{
