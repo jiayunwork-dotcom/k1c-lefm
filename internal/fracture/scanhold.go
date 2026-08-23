@@ -8,9 +8,6 @@ var lastScanKI float64
 var haveScanKI bool
 
 func holdScanKI(ki float64) float64 {
-	if haveScanKI {
-		return lastScanKI
-	}
 	lastScanKI = ki
 	haveScanKI = true
 	return ki
