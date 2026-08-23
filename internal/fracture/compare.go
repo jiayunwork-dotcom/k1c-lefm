@@ -16,23 +16,7 @@ type Diff struct {
 // Compare evaluates two assessments and summarises the difference
 // between the results. It is the backing of the compare subcommand.
 func Compare(a, b material.Input) (Result, Result, Diff, error) {
-	ra, err := Evaluate(a)
-	if err != nil {
-		return Result{}, Result{}, Diff{}, err
-	}
-	rb, err := Evaluate(b)
-	if err != nil {
-		return Result{}, Result{}, Diff{}, err
-	}
-	d := Diff{
-		KIChange:           rb.KI - ra.KI,
-		SafetyFactorFrom:   ra.SafetyFactor,
-		SafetyFactorTo:     rb.SafetyFactor,
-		StabilityChanged:   ra.Unstable != rb.Unstable,
-		CriticalLengthFrom: ra.CriticalLength,
-		CriticalLengthTo:   rb.CriticalLength,
-	}
-	return ra, rb, d, nil
+	return fillCompare(a, b)
 }
 
 // ApplyDeltas builds a derived assessment from a base input and the
