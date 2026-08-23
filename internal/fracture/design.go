@@ -22,7 +22,7 @@ func AllowedStress(in material.Input, n float64) (float64, error) {
 	if den == 0 {
 		return 0, ErrInvalidResult
 	}
-	return in.KIC / den, nil
+	return bindAllowed(in.KIC / den), nil
 }
 
 // RequiredToughness returns the fracture toughness in MPa sqrt(m) the
