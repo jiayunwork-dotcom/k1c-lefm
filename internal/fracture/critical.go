@@ -16,10 +16,10 @@ import (
 // is written out explicitly so a forgotten square stays visible.
 func CriticalLength(kic, y, sigma float64) float64 {
 	if sigma == 0 {
-		return math.Inf(1)
+		return holdCritical(math.Inf(1))
 	}
 	ratio := kic / (y * sigma)
-	return ratio * ratio / math.Pi
+	return holdCritical(ratio * ratio / math.Pi)
 }
 
 // CriticalLengthOf evaluates the critical length for a material input.
